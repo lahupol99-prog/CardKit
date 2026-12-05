@@ -3,12 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CardKit: Print it. Share it.</title>
-<meta name="description" content="CardKit makes a print-ready business card, WhatsApp image, QR code, contact file and live e-card for Indian small businesses. Free to start.">
-<meta name="theme-color" content="#13193b">
-<meta property="og:title" content="CardKit: Print it. Share it.">
-<meta property="og:description" content="One card. Five ready files. Free to start.">
-<meta property="og:type" content="website">
+<title>CardKit: print-ready cards and live e-cards</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -283,7 +278,7 @@ button{font-family:inherit}
 .phf{position:absolute;inset:0;border-radius:48px;background:var(--navy);padding:11px}
 .scr{position:relative;height:100%;border-radius:37px;overflow:hidden;background:#fff}
 .lay{position:absolute;inset:0;background:#fff}
-.lbl{padding:3px 9px;border-radius:999px;font:700 10.5px Inter,sans-serif;letter-spacing:.08em;color:#fff}.lf{background:var(--navy)}.lp{background:var(--or)}
+.lt{padding:3px 9px;border-radius:999px;font:700 10.5px Inter,sans-serif;letter-spacing:.08em;color:#fff}.lf{background:var(--navy)}.lp{background:var(--or)}
 .lay.pro{background:#fff6f1;clip-path:inset(0 0 0 calc(var(--p) * 1%))}
 .sb{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 6px;font:600 12px Inter,sans-serif;color:var(--navy)}
 .sb i{width:84px;height:22px;border-radius:11px;background:var(--navy)}
@@ -529,6 +524,19 @@ button{font-family:inherit}
   .tc{padding:10px 10px 12px;border-radius:20px}.tc .stagebox{height:110px;border-radius:14px}.tc h3{font-size:16px}.tc p{font-size:13px}
   .m-p{padding:18px 24px 30px}
 }
+/* ===== account in nav (connects to the Studio) ===== */
+.nav-auth{display:flex;align-items:center;gap:10px}
+.nav-auth .dd-list{min-width:230px}
+.acct-h{padding:10px 12px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct-h b{display:block;font:600 14px Inter,sans-serif;color:var(--navy)}.acct-h span{display:block;font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.dd-list a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;text-decoration:none;font:500 15px Inter,sans-serif;color:var(--navy)}.dd-list a:hover{background:var(--bg)}
+.avb{width:44px;min-height:44px;padding:0;justify-content:center;font:700 15px Inter,sans-serif}
+.m-auth{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.m-auth .pill{color:var(--navy)}
+.m-auth small{flex-basis:100%;font-size:13px;color:var(--mute)}
+/* the Studio opens inside this page */
+.sf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:500;background:#f4f5fa}
+.sf[hidden]{display:none}
+html.in-studio,html.in-studio body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.t,.pb,.ft{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -542,7 +550,8 @@ button{font-family:inherit}
       <button class="pill" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span id="langCode">EN</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="dd-list" id="langList" aria-label="Language"><li><button type="button" data-l="en">English</button></li><li><button type="button" data-l="mr" lang="mr">मराठी</button></li><li><button type="button" data-l="hi" lang="hi">हिंदी</button></li></ul>
     </div>
-    <a class="btn" href="#start" data-i="cta">Try it free</a>
+    <div class="nav-auth hide-s" id="navAuth"></div>
+    <a class="btn" href="studio.html?new=1" data-i="cta">Create your card</a>
     <button class="pill round" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
@@ -559,7 +568,7 @@ button{font-family:inherit}
       <li><a href="#pricing"><small>05</small>Pricing</a></li>
     </ol>
     <div class="m-b"><span>LANGUAGE</span><div class="chips" id="mLang"><button class="chip" type="button" data-l="en">English</button><button class="chip" type="button" data-l="mr" lang="mr">मराठी</button><button class="chip" type="button" data-l="hi" lang="hi">हिंदी</button></div>
-      <div class="m-acts"><a class="btn" href="#start" data-i="cta">Try it free</a></div></div>
+      <div class="m-acts"><a class="btn" href="studio.html?new=1" data-i="cta">Create your card</a></div><div class="m-auth" id="mAuth"></div></div>
   </div>
 </div>
 
@@ -572,7 +581,7 @@ button{font-family:inherit}
       <h1 id="h1" aria-label="Print it. Share it."><span class="ln">Print it.</span><span class="ln">Share it.</span></h1>
     </div>
     <div class="fb-card"></div>
-    <div class="cue"><a class="btn big" href="#start" data-i="hc">Make your card free</a><a class="btn ghost big" href="#kit" data-i="hc2">See categories</a></div>
+    <div class="cue"><a class="btn big" href="studio.html?new=1" data-i="hc">Make your card free</a><a class="btn ghost big" href="#kit" data-i="hc2">See categories</a></div>
   </section>
 
 
@@ -628,7 +637,7 @@ Five ready files.</h2><p data-i="fts">Fill in your details once.</p></div>
         <div class="tx"><small>STEP 3</small><h3>Print or share</h3><p>Take the PDF to any print shop. Send the image on WhatsApp.</p></div>
         <div class="tile" aria-hidden="true"><div class="art2 a3"><span class="mk" style="--dd:.5s"></span><span class="mk" style="--dd:.65s"></span><span class="mk" style="--dd:.8s"></span><span class="pdf">PDF</span><div class="wb"><span class="mk"></span><small>9:41 ✓✓</small></div></div></div></div>
     </div>
-    <div class="acts rv"><a class="btn" href="#start" data-i="hc">Make your card free</a></div>
+    <div class="acts rv"><a class="btn" href="studio.html?new=1" data-i="hc">Make your card free</a></div>
   </section>
 
   <section class="ec" id="ecard" data-pose aria-labelledby="ecH">
@@ -639,12 +648,12 @@ Five ready files.</h2><p data-i="fts">Fill in your details once.</p></div>
       <button class="side l rv" type="button" id="sideFree" style="--d:.2s"><b>Free</b><span>Your live e-card</span></button>
       <div class="phw rv" id="phw" style="--d:.1s">
         <div class="phf"><div class="scr">
-          <div class="lay free" aria-label="Free e-card"><div class="sb"><span class="lbl lf">FREE</span><i></i><span>5G</span></div><div class="url">cardkit.in/c/ab12cd34</div>
+          <div class="lay free" aria-label="Free e-card"><div class="sb"><span class="lt lf">FREE</span><i></i><span>5G</span></div><div class="url">cardkit.in/c/ab12cd34</div>
             <div class="pg"><span class="lgo lgo-dc">+</span><h4>Deshpande Family Clinic</h4><span class="dv" lang="mr">देशपांडे फॅमिली क्लिनिक</span>
               <span class="eb p">↓ Save contact</span><span class="er"><span class="eb">Call</span><span class="eb g">WhatsApp</span></span><span class="eb">★ Review us on Google</span>
               <div class="ebox"><h5>Timings</h5><div><span>Morning</span><strong>10 am – 2 pm</strong></div><div><span>Evening</span><strong>6 pm – 9 pm</strong></div></div>
               <span class="eb">Directions</span><span class="made">Made with CardKit</span></div></div>
-          <div class="lay pro" aria-label="Pro mini-shop"><div class="sb"><span>9:41</span><i></i><span class="lbl lp">PRO</span></div><div class="url">cardkit.in/deshpande-clinic</div>
+          <div class="lay pro" aria-label="Pro mini-shop"><div class="sb"><span>9:41</span><i></i><span class="lt lp">PRO</span></div><div class="url">cardkit.in/deshpande-clinic</div>
             <div class="pg"><span class="lgo lgo-dc">+</span><h4>Deshpande Family Clinic</h4><span class="dv" lang="mr">देशपांडे फॅमिली क्लिनिक</span>
               <span class="eb p">↓ Save contact</span><span class="er"><span class="eb">Call</span><span class="eb g">WhatsApp</span></span><span class="eb o">Pay with UPI</span>
               <div class="ebox"><h5>Photos</h5><div class="phs"><i style="background:linear-gradient(135deg,#f7c59f,#e07b0f)"></i><i style="background:linear-gradient(135deg,#cfd8e8,#7b8db5)"></i><i style="background:linear-gradient(135deg,#d9eadf,#5fa37c)"></i></div></div>
@@ -691,17 +700,17 @@ Five ready files.</h2><p data-i="fts">Fill in your details once.</p></div>
       <span id="swatches" style="display:inline-flex;gap:8px;padding:0 4px"></span>
       <span class="dvr"></span>
       <button class="pill" type="button" id="flipBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span>Flip card</span></button>
-      <button class="btn soon-b" type="button" id="dlBtn" aria-describedby="dlNote">Get notified</button>
+      <button class="btn" type="button" id="dlBtn" aria-describedby="dlNote">Continue in Studio</button>
     </div>
-    <p class="note" style="margin-top:18px" id="dlNote">Preview. Downloads open when the editor goes live.</p>
+    <p class="note" style="margin-top:18px" id="dlNote">Your text, layout and colours come with you. No sign-up needed to start.</p>
   </section>
 
   <section class="pr" id="pricing" aria-labelledby="prH">
     <h2 class="h2 rv" id="prH" data-i="pr">Free to start. Pro when you need more.</h2>
     <p class="lead rv" style="--d:.05s" data-i="prs">The card and every file are free.</p>
     <div class="plans" id="plans">
-      <div class="pb"><div><div class="nm2">Free</div><div class="amt">₹0</div><div class="sub">For every card</div></div><span class="vl"></span><div class="fts" id="ftsFree"></div><a class="btn ghost" href="#start">Start free</a></div>
-      <div class="pb pro"><div><div class="nm2">Pro</div><div class="amt">₹<span id="proAmt">499</span><small> / year</small></div><span class="ofr">₹299 first year</span></div><span class="vl"></span><div class="fts" id="ftsPro"></div><a class="btn" href="#start">Get Pro</a></div>
+      <div class="pb"><div><div class="nm2">Free</div><div class="amt">₹0</div><div class="sub">For every card</div></div><span class="vl"></span><div class="fts" id="ftsFree"></div><a class="btn ghost" href="studio.html?new=1">Start free</a></div>
+      <div class="pb pro"><div><div class="nm2">Pro</div><div class="amt">₹<span id="proAmt">499</span><small> / year</small></div><span class="ofr">₹299 first year</span></div><span class="vl"></span><div class="fts" id="ftsPro"></div><a class="btn" href="studio.html?pro=1">Get Pro</a></div>
     </div>
     <div class="soon rv">Coming soon: <span>Premium templates</span><span>Email signature</span><span>Lead capture</span></div>
     <p class="note rv" style="margin-top:14px">₹299 offer for the first 100 users. Planned prices, GST to be confirmed.</p>
@@ -723,7 +732,7 @@ Five ready files.</h2><p data-i="fts">Fill in your details once.</p></div>
 
 <footer class="foot" id="foot">
   <div class="fcta rv"><div><h2 data-i="fc">Make your card in 5 minutes.</h2><p data-i="fcs">Free to start. No signup until you download.</p></div>
-    <div class="acts" style="margin:0"><a class="btn" href="#start" data-i="cta">Try it free</a><a class="btn ghost" href="#kit">See categories</a></div></div>
+    <div class="acts" style="margin:0"><a class="btn" href="studio.html?new=1" data-i="cta">Create your card</a><a class="btn ghost" href="#kit">See categories</a></div></div>
   <div class="fcols">
     <div class="rv"><a class="logo" href="#top"><i></i><span><b>Card</b>Kit</span></a><p>Print-ready cards and live e-cards for small businesses.</p></div>
     <div class="rv" style="--d:.05s"><h4>PRODUCT</h4><ul><li><a href="#features">Features</a></li><li><a href="#kit">Categories</a></li><li><a href="#ecard">E-card</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
@@ -749,8 +758,106 @@ Five ready files.</h2><p data-i="fts">Fill in your details once.</p></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* CardKit shared module: storage keys, demo sign-in and the sign-in window.
+   Used by index.html and studio.html.
+   DEMO ONLY: accounts live in this browser's localStorage. Passwords are stored as salted
+   PBKDF2 hashes, never as plain text, but this is still not real security. A production
+   build needs a server for accounts, sessions, password resets and cloud storage. */
+(function(){
+'use strict';
+var KEYS={auth:'cardkit.auth.v1',lang:'ck-lang',legacy:'cardkit.studio.v1',ws:function(owner){return'cardkit.ws.'+owner}};
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function db(){var d=read(KEYS.auth);return d&&d.users?d:{users:{},session:null}}
+function norm(e){return String(e||'').trim().toLowerCase()}
+function fnv(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function canHash(){return!!(window.crypto&&crypto.subtle&&crypto.getRandomValues)}
+async function hashPw(pw,salt){var enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},key,256))}
+function okEmail(e){return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)}
+var subs=[];function emit(){var u=user();subs.forEach(function(f){try{f(u)}catch(e){}})}
+function user(){var d=db();if(!d.session)return null;var u=d.users[d.session.email];return u?{id:u.id,name:u.name,email:u.email}:null}
+function need(){if(!canHash())throw new Error('Sign-in needs a secure page: open the files directly, or serve them from localhost or https.')}
+async function signUp(o){need();var email=norm(o.email),name=String(o.name||'').trim();
+  if(!okEmail(email))throw new Error('Please enter a valid email address.');if(String(o.password||'').length<8)throw new Error('Use at least 8 characters for your password.');
+  var d=db();if(d.users[email])throw new Error('There is already an account with this email in this browser. Log in instead.');
+  var salt=hex(crypto.getRandomValues(new Uint8Array(16)));d.users[email]={id:'u'+fnv(email),name:name,email:email,salt:salt,hash:await hashPw(o.password,salt),created:Date.now()};
+  d.session={email:email,at:Date.now()};if(!write(KEYS.auth,d))throw new Error('This browser blocked saving. Check that cookies and site data are allowed.');emit();return user()}
+async function signIn(o){need();var email=norm(o.email),d=db(),u=d.users[email];
+  if(!okEmail(email))throw new Error('Please enter a valid email address.');
+  if(!u||u.hash!==await hashPw(String(o.password||''),u.salt))throw new Error('That email and password don’t match an account in this browser.');
+  d.session={email:email,at:Date.now()};write(KEYS.auth,d);emit();return user()}
+async function resetPw(email,pw){need();email=norm(email);var d=db(),u=d.users[email];if(!u)throw new Error('No account with that email in this browser.');
+  if(String(pw||'').length<8)throw new Error('Use at least 8 characters for your password.');u.salt=hex(crypto.getRandomValues(new Uint8Array(16)));u.hash=await hashPw(pw,u.salt);d.session={email:email,at:Date.now()};write(KEYS.auth,d);emit();return user()}
+function signOut(){var d=db();d.session=null;write(KEYS.auth,d);emit()}
+function hasAccount(email){return!!db().users[norm(email)]}
+window.addEventListener('storage',function(e){if(e.key===KEYS.auth)emit()});
+
+/* ---------- sign-in window ---------- */
+var CSS='.cka{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(11,14,38,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font:15px/1.5 Inter,Mukta,system-ui,sans-serif;color:#161c3d;animation:ckaF .25s}'
++'.cka *{box-sizing:border-box}.cka-box{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:28px;padding:30px 28px 24px;box-shadow:0 30px 70px -24px rgba(8,10,30,.6);animation:ckaU .4s cubic-bezier(.2,.7,.2,1)}'
++'@keyframes ckaF{from{opacity:0}}@keyframes ckaU{from{opacity:0;transform:translateY(16px)}}'
++'.cka-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:#f4f5fa;color:#13193b;display:grid;place-items:center;cursor:pointer}.cka-x:hover{background:#e9ebf4}'
++'.cka-x svg,.cka-eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
++'.cka-lg{display:flex;align-items:center;gap:8px;font:300 20px/1 Inter,sans-serif;color:#13193b;letter-spacing:-.02em;margin:0 0 18px}.cka-lg b{font-weight:700;color:#f25c2a}.cka-lg i{width:20px;height:14px;border-radius:3px;background:#f25c2a;transform:rotate(-8deg)}'
++'.cka h2{margin:0;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#13193b}.cka-sub{margin:6px 0 18px;color:#4f5577;font-size:14.5px}'
++'.cka-seg{display:flex;padding:4px;border-radius:999px;background:#f4f5fa;margin:0 0 18px}.cka-seg button{flex:1;min-height:40px;border:0;border-radius:999px;background:none;font:600 14px Inter,sans-serif;color:#4f5577;cursor:pointer}.cka-seg button[aria-selected=true]{background:#13193b;color:#fff}'
++'.cka-f{margin:0 0 14px}.cka-f label{display:block;font-size:13.5px;font-weight:500;color:#4f5577;margin:0 0 6px}'
++'.cka-in{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid rgba(19,25,59,.24);background:#fff;font:16px Inter,sans-serif;color:#161c3d}.cka-in:focus{outline:0;border-color:#f25c2a;box-shadow:0 0 0 3px rgba(242,92,42,.18)}'
++'.cka-pw{position:relative}.cka-pw .cka-in{padding-right:52px}.cka-eye{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:10px;background:none;color:#4f5577;cursor:pointer;display:grid;place-items:center}.cka-eye:hover{background:#f4f5fa}'
++'.cka-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:999px;background:#f25c2a;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;transition:background .25s,transform .25s}.cka-btn:hover{background:#e14f20;transform:translateY(-1px)}.cka-btn:disabled{opacity:.6;cursor:wait;transform:none}'
++'.cka-gh{margin-top:10px;background:#fff;color:#13193b;box-shadow:inset 0 0 0 1px rgba(19,25,59,.24)}.cka-gh:hover{background:#f4f5fa}'
++'.cka-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-4px 0 16px;font-size:13.5px}.cka-lnk{border:0;background:none;padding:4px 0;font:600 13.5px Inter,sans-serif;color:#13193b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
++'.cka-err{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#fdecea;color:#8a1c12;font-size:14px}.cka-err:empty{display:none}'
++'.cka-ok{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#e3f3ea;color:#0b4a32;font-size:14px}'
++'.cka-demo{margin:16px 0 0;padding:10px 12px;border-radius:12px;background:#f4f5fa;color:#4f5577;font-size:12.5px;line-height:1.45}.cka-demo b{color:#13193b}'
++'.cka :focus-visible{outline:3px solid #f25c2a;outline-offset:2px}@media(prefers-reduced-motion:reduce){.cka,.cka-box{animation:none}}';
+var EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>',EYEOFF='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/></svg>';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var open=null;
+function openAuth(opt){opt=opt||{};if(!document.getElementById('cka-css')){var st=document.createElement('style');st.id='cka-css';st.textContent=CSS;document.head.appendChild(st)}
+  close(true);var back=document.activeElement,mode=opt.mode||'login',resetEmail='';
+  var el=document.createElement('div');el.className='cka';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','cka-t');document.body.appendChild(el);
+  open={el:el,back:back,opt:opt};
+  function pw(id,label,auto){return'<div class="cka-f"><label for="'+id+'">'+label+'</label><div class="cka-pw"><input class="cka-in" id="'+id+'" type="password" autocomplete="'+auto+'" minlength="8" required><button class="cka-eye" type="button" data-eye="'+id+'" aria-label="Show password" aria-pressed="false">'+EYE+'</button></div></div>'}
+  function draw(msg){var t,s,body;
+    if(mode==='signup'){t=opt.title||'Create your free account';s=opt.reason||'Save your cards and download your files. It takes 20 seconds.';
+      body='<div class="cka-f"><label for="cka-n">Your name</label><input class="cka-in" id="cka-n" autocomplete="name" placeholder="Optional"></div><div class="cka-f"><label for="cka-e">Email</label><input class="cka-in" id="cka-e" type="email" autocomplete="email" inputmode="email" required></div>'+pw('cka-p','Password (8 or more characters)','new-password')+'<p class="cka-err" id="cka-m" role="alert"></p><button class="cka-btn" type="submit">Create account</button>'}
+    else if(mode==='login'){t=opt.title||'Welcome back';s=opt.reason||'Log in to see your saved cards.';
+      body='<div class="cka-f"><label for="cka-e">Email</label><input class="cka-in" id="cka-e" type="email" autocomplete="email" inputmode="email" required></div>'+pw('cka-p','Password','current-password')+'<div class="cka-row"><span></span><button class="cka-lnk" type="button" data-to="forgot">Forgot password?</button></div><p class="cka-err" id="cka-m" role="alert"></p><button class="cka-btn" type="submit">Log in</button>'}
+    else if(mode==='forgot'){t='Reset your password';s='Enter the email you signed up with.';
+      body='<div class="cka-f"><label for="cka-e">Email</label><input class="cka-in" id="cka-e" type="email" autocomplete="email" inputmode="email" required></div><p class="cka-err" id="cka-m" role="alert"></p><button class="cka-btn" type="submit">Continue</button><button class="cka-btn cka-gh" type="button" data-to="login">Back to log in</button>'}
+    else{t='Choose a new password';s='For '+esc(resetEmail);
+      body='<p class="cka-ok">Demo: in the real product we would email you a reset link. Here you can set a new password straight away.</p>'+pw('cka-p','New password (8 or more characters)','new-password')+'<p class="cka-err" id="cka-m" role="alert"></p><button class="cka-btn" type="submit">Save new password</button>'}
+    var tabs=(mode==='login'||mode==='signup')?'<div class="cka-seg" role="tablist"><button type="button" role="tab" data-to="login" aria-selected="'+(mode==='login')+'">Log in</button><button type="button" role="tab" data-to="signup" aria-selected="'+(mode==='signup')+'">Create account</button></div>':'';
+    var guest=opt.guest&&(mode==='login'||mode==='signup')?'<button class="cka-btn cka-gh" type="button" data-guest>'+esc(opt.guest)+'</button>':'';
+    el.innerHTML='<div class="cka-box"><button class="cka-x" type="button" data-x aria-label="Close">'+'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="cka-lg"><i></i><span><b>Card</b>Kit</span></div><h2 id="cka-t">'+t+'</h2><p class="cka-sub">'+s+'</p>'+tabs
+      +'<form novalidate>'+body+'</form>'+guest+'<p class="cka-demo"><b>Demo sign-in.</b> Your account is kept only in this browser and is not a real, secure login. Real accounts, password reset emails and cloud saving need the CardKit server.</p></div>';
+    if(msg)el.querySelector('#cka-m').textContent=msg;
+    var f=el.querySelector('#cka-n')||el.querySelector('#cka-e')||el.querySelector('#cka-p');f&&f.focus()}
+  draw();
+  el.addEventListener('click',function(e){if(e.target===el||e.target.closest('[data-x]')){close();opt.onCancel&&opt.onCancel();return}
+    var to=e.target.closest('[data-to]');if(to){var em=el.querySelector('#cka-e');var keep=em?em.value:'';mode=to.dataset.to;draw();var ne=el.querySelector('#cka-e');if(ne&&keep)ne.value=keep;return}
+    var ey=e.target.closest('[data-eye]');if(ey){var i=el.querySelector('#'+ey.dataset.eye),sh=i.type==='password';i.type=sh?'text':'password';ey.innerHTML=sh?EYEOFF:EYE;ey.setAttribute('aria-pressed',sh);ey.setAttribute('aria-label',sh?'Hide password':'Show password');i.focus();return}
+    if(e.target.closest('[data-guest]')){close();opt.onGuest&&opt.onGuest()}});
+  el.addEventListener('keydown',function(e){if(e.key==='Escape'){close();opt.onCancel&&opt.onCancel()}
+    if(e.key==='Tab'){var f=[].slice.call(el.querySelectorAll('button,input')).filter(function(x){return!x.disabled}),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+  el.addEventListener('submit',async function(e){e.preventDefault();var b=el.querySelector('form .cka-btn'),m=el.querySelector('#cka-m'),v=function(id){var x=el.querySelector(id);return x?x.value:''};
+    b.disabled=true;m.textContent='';try{var u;
+      if(mode==='signup')u=await signUp({name:v('#cka-n'),email:v('#cka-e'),password:v('#cka-p')});
+      else if(mode==='login')u=await signIn({email:v('#cka-e'),password:v('#cka-p')});
+      else if(mode==='forgot'){var em=norm(v('#cka-e'));if(!okEmail(em))throw new Error('Please enter a valid email address.');if(!hasAccount(em))throw new Error('No account with that email in this browser. Check the spelling or create an account.');resetEmail=em;mode='reset';draw();return}
+      else u=await resetPw(resetEmail,v('#cka-p'));
+      close();opt.onDone&&opt.onDone(u,mode)}catch(err){b.disabled=false;m.textContent=err.message||'Something went wrong. Please try again.'}});
+}
+function close(silent){if(!open)return;var o=open;open=null;o.el.remove();if(!silent&&o.back&&o.back.focus)o.back.focus()}
+window.CK={keys:KEYS,read:read,write:write,user:user,signUp:signUp,signIn:signIn,signOut:signOut,resetPw:resetPw,openAuth:openAuth,closeAuth:close,onChange:function(f){subs.push(f)}};
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -885,7 +992,7 @@ function renderCat(c){
   $('cvGrid').innerHTML=list.map(k=>{const t=TPL[k],fit=c.t.includes(k);
     return `<article class="tc"><button class="pv" type="button" data-t="${k}" aria-label="Customise ${t.n}"><div class="stagebox" style="--tint:${t.tint}">${mini(t,c)}</div></button>
     <h3>${t.n}${t.bi?' <span class="bl">मराठी/हिंदी + English</span>':''}</h3><p>${fit?'Made for this category':'Works for any business'}${t.v?' · vertical':''}</p>
-    <button class="btn use" type="button" data-t="${k}">Customise this design</button></article>`}).join('');
+    <button class="btn use" type="button" data-t="${k}">Customise in Studio</button></article>`}).join('');
   $('cvPrev').href='#cat-'+pv.k;$('cvPrev').textContent='← '+pv.n;$('cvNext').href='#cat-'+nx.k;$('cvNext').textContent=nx.n+' →';
   $('cvTabs').querySelectorAll('.cv-tab').forEach(a=>{const on=a.dataset.k===c.k;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const tb=$('cvTabs');tb.scrollTo({left:a.offsetLeft-tb.offsetLeft-tb.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'})}});
   cv.scrollTop=0;
@@ -898,6 +1005,7 @@ function openCat(k){const c=CAT12.find(x=>x.k===k);if(!c)return false;
   renderCat(c);if(first)$('cvBack').focus({preventScroll:true});return true}
 function closeCat(){if(!cvOpen)return;cvOpen=null;cv.hidden=true;lenis&&lenis.start();document.documentElement.style.overflow=''}
 function route(){const h=location.hash.slice(1);
+  if(h==='studio'){if(!studioOpen())openStudio('studio.html#home');return}if(studioOpen())closeStudio({fromRoute:true});
   if(h.startsWith('cat-')&&openCat(h.slice(4)))return;
   const was=!!cvOpen;closeCat();
   if(was&&h){const t=document.getElementById(h);if(t){const y=h==='kit'?deckY(.96):t.getBoundingClientRect().top+scrollY;lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)}}}
@@ -906,7 +1014,9 @@ const toCats=()=>{location.hash='kit'};
 $('cvBack').addEventListener('click',toCats);$('cvX').addEventListener('click',toCats);
 $('cvCrumb').addEventListener('click',e=>{e.preventDefault();toCats()});
 cv.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();toCats()}});
-cv.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&cvOpen)useTpl(cvOpen,b.dataset.t)});
+cv.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&cvOpen)openInStudio(cvOpen,b.dataset.t)});
+// a design picked on a category page opens straight in the Studio, with this category's sample business
+function openInStudio(c,k){const t=TPL[k],q=new URLSearchParams({tpl:k,tn:t.n,cat:c.k,nm:c.nm,ph:c.ph});if(c.lo)q.set('lo',c.lo);if(t.v)q.set('v','1');openStudio('studio.html?'+q)}
 const dkH=$('dkH'),dkF=$('dkF'),dkNote=$('dkNote');
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
 const jit=D.map((_,k)=>((k*37)%11/11-.5));
@@ -993,7 +1103,8 @@ function cmpFx(){if(used)return;const r=phw.getBoundingClientRect();const p=clam
 const front=$('front'),flip=$('flip'),cardw=$('cardw');
 const SW=[{n:'Cream & saffron',cb:'#fbf6ea',ci:'#1d1a16',ca:'#e07b0f',bk:'#1f2a44',bt:'#fbf6ea'},{n:'Navy & gold',cb:'#17204a',ci:'#f6f1e4',ca:'#f2a900',bk:'#f2a900',bt:'#17204a'},{n:'Maroon',cb:'#5b1b24',ci:'#f8eedf',ca:'#dcae5b',bk:'#f8eedf',bt:'#5b1b24'},{n:'Forest',cb:'#173f33',ci:'#eef3ea',ca:'#e9c46a',bk:'#e9c46a',bt:'#173f33'}];
 $('swatches').innerHTML=SW.map((s,i)=>`<button class="swb" type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="${s.n}" style="--a:${s.cb};--b:${s.ca}"></button>`).join('');
-const applyCol=s=>{front.style.setProperty('--cb',s.cb);front.style.setProperty('--ci',s.ci);front.style.setProperty('--ca',s.ca);
+let curCol=SW[0];
+const applyCol=s=>{curCol=s;front.style.setProperty('--cb',s.cb);front.style.setProperty('--ci',s.ci);front.style.setProperty('--ca',s.ca);
   const bk=document.querySelector('.bk');bk.style.setProperty('--bk',s.bk);bk.style.setProperty('--bt',s.bt)};
 const pulse=()=>{if(G)G.fromTo(cardw,{scale:.97},{scale:1,duration:.6,ease:'elastic.out(1,.5)'})};
 $('swatches').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;$('swatches').querySelectorAll('.swb').forEach(x=>x.setAttribute('aria-pressed',x===b));applyCol(SW[+b.dataset.i]);pulse()});
@@ -1008,7 +1119,7 @@ eName.addEventListener('input',()=>{$('eLo').hidden=true});
 let flipped=false;const flipCard=()=>{flipped=!flipped;flip.classList.toggle('back',flipped);$('flipBtn').querySelector('span').textContent=flipped?'Show front':'Flip card'};
 $('flipBtn').addEventListener('click',flipCard);
 const toast=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
-$('dlBtn').addEventListener('click',()=>toast('Sign-up for updates opens soon. Nothing is saved yet.'));
+$('dlBtn').addEventListener('click',()=>{stopType();const q=new URLSearchParams({from:'demo',lay:front.dataset.lay,nm:eName.textContent.trim(),ph:eTrade.textContent.trim(),tel:ePhone.textContent.trim(),bg:curCol.cb,ink:curCol.ci,ac:curCol.ca});const lo=$('eLo');if(!lo.hidden&&lo.textContent.trim())q.set('lo',lo.textContent.trim());openStudio('studio.html?'+q)});
 // typing demo, once, when the card comes into view
 let typeT=null,typed=false;
 function stopType(){if(typeT){clearInterval(typeT);typeT=null;eName.classList.remove('typing');eName.textContent=eName.dataset.full||eName.textContent;syncBack()}}
@@ -1202,9 +1313,9 @@ else{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/np
 
 /* ---------- page language (Marathi and Hindi are drafts) ---------- */
 const TR={
- en:{h:['Print it.','Share it.'],hs:'Get a print-ready card, WhatsApp image, QR code, contact file, and live e-card.',cta:'Try it free',hc:'Make your card free',hc2:'See categories',hw:'From your phone to the print shop',hws:'Three steps. No designer needed.',fq:'Questions',login:'Log in',cue:'SCROLL TO EXPLORE',lab:'Language',ft:'One card.\nFive ready files.',fts:'Fill in your details once.',free:'All free',dk:'Choose your category',dks:'See designs made for your business.',ec:'Paper stays classic. Your e-card stays live.',ecs:'Update it any time. Go Pro for a mini-shop.',mk:'Put your shop on it',mks:'Tap any line on the card to change it.',pr:'Free to start. Pro when you need more.',prs:'The card and every file are free.',fc:'Make your card in 5 minutes.',fcs:'Free to start. No signup until you download.',code:'EN'},
- mr:{h:['छापा.','शेअर करा.'],hs:'छपाईसाठी तयार कार्ड, WhatsApp इमेज, QR कोड, कॉन्टॅक्ट फाइल आणि लाइव्ह ई-कार्ड मिळवा.',cta:'मोफत वापरून पहा',hc:'तुमचे कार्ड मोफत बनवा',hc2:'श्रेणी पहा',hw:'फोनपासून छपाईच्या दुकानापर्यंत',hws:'तीन सोप्या पायऱ्या. डिझायनरची गरज नाही.',fq:'प्रश्न',login:'लॉग इन',cue:'खाली स्क्रोल करा',lab:'भाषा',ft:'एक कार्ड.\nपाच तयार फाइल्स.',fts:'तुमची माहिती एकदाच भरा.',free:'सर्व मोफत',dk:'तुमची श्रेणी निवडा',dks:'तुमच्या व्यवसायासाठी बनवलेली डिझाइन पहा.',ec:'कागदी कार्ड तसेच. ई-कार्ड नेहमी अपडेट.',ecs:'कधीही अपडेट करा. मिनी-शॉपसाठी Pro घ्या.',mk:'तुमच्या दुकानाचे कार्ड बनवा',mks:'बदलण्यासाठी कार्डवरील कोणतीही ओळ टॅप करा.',pr:'सुरुवात मोफत. गरज असेल तेव्हा Pro.',prs:'कार्ड आणि सर्व फाइल्स मोफत.',fc:'५ मिनिटांत तुमचे कार्ड बनवा.',fcs:'सुरुवात मोफत. डाउनलोडपर्यंत साइन-अप नाही.',code:'मरा'},
- hi:{h:['छापें।','शेयर करें।'],hs:'छपाई के लिए तैयार कार्ड, WhatsApp इमेज, QR कोड, कॉन्टैक्ट फ़ाइल और लाइव ई-कार्ड पाएँ.',cta:'मुफ़्त में आज़माएँ',hc:'अपना कार्ड मुफ़्त बनाएँ',hc2:'श्रेणियाँ देखें',hw:'फ़ोन से प्रिंट की दुकान तक',hws:'तीन आसान कदम. डिज़ाइनर की ज़रूरत नहीं.',fq:'सवाल',login:'लॉग इन',cue:'नीचे स्क्रॉल करें',lab:'भाषा',ft:'एक कार्ड.\nपाँच तैयार फ़ाइलें.',fts:'अपनी जानकारी एक बार भरें.',free:'सब मुफ़्त',dk:'अपनी श्रेणी चुनें',dks:'अपने व्यवसाय के लिए बने डिज़ाइन देखें.',ec:'कागज़ का कार्ड वैसा ही. ई-कार्ड हमेशा अपडेट.',ecs:'कभी भी अपडेट करें. मिनी-शॉप के लिए Pro लें.',mk:'अपनी दुकान का कार्ड बनाएँ',mks:'बदलने के लिए कार्ड की कोई भी लाइन टैप करें.',pr:'शुरुआत मुफ़्त. ज़रूरत हो तो Pro.',prs:'कार्ड और सभी फ़ाइलें मुफ़्त.',fc:'5 मिनट में अपना कार्ड बनाएँ.',fcs:'शुरुआत मुफ़्त. डाउनलोड तक साइन-अप नहीं.',code:'हिं'}};
+ en:{h:['Print it.','Share it.'],hs:'Get a print-ready card, WhatsApp image, QR code, contact file, and live e-card.',cta:'Create your card',hc:'Make your card free',hc2:'See categories',hw:'From your phone to the print shop',hws:'Three steps. No designer needed.',fq:'Questions',login:'Log in',cue:'SCROLL TO EXPLORE',lab:'Language',ft:'One card.\nFive ready files.',fts:'Fill in your details once.',free:'All free',dk:'Choose your category',dks:'See designs made for your business.',ec:'Paper stays classic. Your e-card stays live.',ecs:'Update it any time. Go Pro for a mini-shop.',mk:'Put your shop on it',mks:'Tap any line on the card to change it.',pr:'Free to start. Pro when you need more.',prs:'The card and every file are free.',fc:'Make your card in 5 minutes.',fcs:'Free to start. No signup until you download.',code:'EN'},
+ mr:{h:['छापा.','शेअर करा.'],hs:'छपाईसाठी तयार कार्ड, WhatsApp इमेज, QR कोड, कॉन्टॅक्ट फाइल आणि लाइव्ह ई-कार्ड मिळवा.',cta:'तुमचे कार्ड बनवा',hc:'तुमचे कार्ड मोफत बनवा',hc2:'श्रेणी पहा',hw:'फोनपासून छपाईच्या दुकानापर्यंत',hws:'तीन सोप्या पायऱ्या. डिझायनरची गरज नाही.',fq:'प्रश्न',login:'लॉग इन',cue:'खाली स्क्रोल करा',lab:'भाषा',ft:'एक कार्ड.\nपाच तयार फाइल्स.',fts:'तुमची माहिती एकदाच भरा.',free:'सर्व मोफत',dk:'तुमची श्रेणी निवडा',dks:'तुमच्या व्यवसायासाठी बनवलेली डिझाइन पहा.',ec:'कागदी कार्ड तसेच. ई-कार्ड नेहमी अपडेट.',ecs:'कधीही अपडेट करा. मिनी-शॉपसाठी Pro घ्या.',mk:'तुमच्या दुकानाचे कार्ड बनवा',mks:'बदलण्यासाठी कार्डवरील कोणतीही ओळ टॅप करा.',pr:'सुरुवात मोफत. गरज असेल तेव्हा Pro.',prs:'कार्ड आणि सर्व फाइल्स मोफत.',fc:'५ मिनिटांत तुमचे कार्ड बनवा.',fcs:'सुरुवात मोफत. डाउनलोडपर्यंत साइन-अप नाही.',code:'मरा'},
+ hi:{h:['छापें।','शेयर करें।'],hs:'छपाई के लिए तैयार कार्ड, WhatsApp इमेज, QR कोड, कॉन्टैक्ट फ़ाइल और लाइव ई-कार्ड पाएँ.',cta:'अपना कार्ड बनाएँ',hc:'अपना कार्ड मुफ़्त बनाएँ',hc2:'श्रेणियाँ देखें',hw:'फ़ोन से प्रिंट की दुकान तक',hws:'तीन आसान कदम. डिज़ाइनर की ज़रूरत नहीं.',fq:'सवाल',login:'लॉग इन',cue:'नीचे स्क्रॉल करें',lab:'भाषा',ft:'एक कार्ड.\nपाँच तैयार फ़ाइलें.',fts:'अपनी जानकारी एक बार भरें.',free:'सब मुफ़्त',dk:'अपनी श्रेणी चुनें',dks:'अपने व्यवसाय के लिए बने डिज़ाइन देखें.',ec:'कागज़ का कार्ड वैसा ही. ई-कार्ड हमेशा अपडेट.',ecs:'कभी भी अपडेट करें. मिनी-शॉप के लिए Pro लें.',mk:'अपनी दुकान का कार्ड बनाएँ',mks:'बदलने के लिए कार्ड की कोई भी लाइन टैप करें.',pr:'शुरुआत मुफ़्त. ज़रूरत हो तो Pro.',prs:'कार्ड और सभी फ़ाइलें मुफ़्त.',fc:'5 मिनट में अपना कार्ड बनाएँ.',fcs:'शुरुआत मुफ़्त. डाउनलोड तक साइन-अप नहीं.',code:'हिं'}};
 function setLang(l,anim){const t=TR[l];document.documentElement.lang=l;splitH(t.h[0],t.h[1]);
   document.querySelectorAll('[data-i]').forEach(el=>{if(t[el.dataset.i]!=null)el.textContent=t[el.dataset.i]});
   $('langCode').textContent=t.code;if(anim&&l!=='en')toast('Only the headings are translated for now. Draft, to be checked.');
@@ -1227,6 +1338,36 @@ function howFx(){const r=tl.getBoundingClientRect(),mark=innerHeight*.62;if(r.bo
 /* ---------- main loop ---------- */
 (function loop(){deckFx();cmpFx();howFx();chrome();requestAnimationFrame(loop)})();
 if(location.hash.startsWith('#cat-'))route();
+
+/* ---------- the Studio, built into this file (no jump between files, so the two always connect) ---------- */
+const STUDIO_HTML=null;
+const host={query:'',hash:'',close:o=>closeStudio(o||{})};window.__ckHost=host;
+let sf=null;const studioOpen=()=>!!(sf&&!sf.hidden);
+function openStudio(href){if(!STUDIO_HTML){location.href=href;return}
+  const i=href.indexOf('?'),j=href.indexOf('#');host.query=i<0?'':href.slice(i,j<0?undefined:j);host.hash=j<0?'':href.slice(j);
+  if(!sf){sf=document.createElement('iframe');sf.className='sf';sf.title='CardKit Studio';document.body.appendChild(sf)}
+  closeMenu(true);if(cvOpen)closeCat();sf.hidden=false;sf.srcdoc=STUDIO_HTML;document.documentElement.classList.add('in-studio');lenis&&lenis.stop();
+  if(location.hash!=='#studio')location.hash='studio';sf.addEventListener('load',()=>{try{sf.contentWindow.focus()}catch(_){}},{once:true})}
+function closeStudio(o){if(!studioOpen())return;sf.hidden=true;sf.srcdoc='about:blank';document.documentElement.classList.remove('in-studio');lenis&&lenis.start();renderAuth();
+  const id=(o.hash||'').replace('#','');if(!o.fromRoute){if(id)location.hash=id;else history.replaceState(null,'',location.pathname+location.search)}
+  if(id){const t=document.getElementById(id);if(t)setTimeout(()=>scrollToY(id==='kit'?deckY(.97):t.getBoundingClientRect().top+scrollY),60)}
+  if(o.bye)toast('You are logged out. Your cards are saved for the next time you log in.')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="studio.html"]');if(!a||!STUDIO_HTML)return;e.preventDefault();openStudio(a.getAttribute('href'))},true);
+
+/* ---------- account (shared with the Studio) ---------- */
+const CKok=!!window.CK,navAuth=$('navAuth'),mAuth=$('mAuth');
+function renderAuth(){if(!CKok){navAuth.innerHTML='';mAuth.innerHTML='';return}const u=CK.user(),lt=TR[document.documentElement.lang]||TR.en;
+  if(u){const ini=esc(((u.name||u.email).trim()[0]||'?').toUpperCase());
+    navAuth.innerHTML=`<a class="pill" href="studio.html#home">My cards</a><div class="dd"><button class="pill round avb" id="avBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu" title="${esc(u.name||u.email)}">${ini}</button><div class="dd-list" id="avList" role="menu"><div class="acct-h"><b>${esc(u.name||'Your account')}</b><span>${esc(u.email)}</span></div><a href="studio.html#home" role="menuitem">My cards</a><a href="studio.html?new=1" role="menuitem">New card</a><button type="button" role="menuitem" data-out>Log out</button></div></div>`;
+    mAuth.innerHTML=`<small>Signed in as ${esc(u.email)}</small><a class="pill" href="studio.html#home">My cards</a><button class="pill" type="button" data-out>Log out</button>`}
+  else{navAuth.innerHTML=`<button class="pill" type="button" data-login data-i="login">${esc(lt.login)}</button>`;mAuth.innerHTML=`<button class="pill" type="button" data-login>${esc(lt.login)}</button>`}}
+renderAuth();if(CKok)CK.onChange(renderAuth);
+document.addEventListener('click',e=>{
+  const av=e.target.closest('#avBtn');if(av){e.stopPropagation();const l=$('avList'),o=!l.classList.contains('open');l.classList.toggle('open',o);av.setAttribute('aria-expanded',o);return}
+  if(!e.target.closest('#navAuth .dd')){const l=$('avList');if(l){l.classList.remove('open');$('avBtn').setAttribute('aria-expanded','false')}}
+  if(e.target.closest('[data-login]')){closeMenu(true);CK.openAuth({mode:'login',guest:'Continue as guest',onGuest:()=>openStudio('studio.html?new=1'),onDone:()=>openStudio('studio.html#home')})}
+  if(e.target.closest('[data-out]')){CK.signOut();closeMenu(true);toast('You are logged out. Your cards are saved for the next time you log in.')}});
+{const q=new URLSearchParams(location.search);if(q.has('bye')){toast('You are logged out. Your cards are saved for the next time you log in.');history.replaceState(null,'',location.pathname+location.hash)}}
 
 /* ---------- intro ---------- */
 if(G){

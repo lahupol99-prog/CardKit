@@ -1,56 +1,48 @@
-# CardKit landing page
+# CardKit
 
-Landing page for **CardKit**: print-ready business cards and live e-cards for small businesses in India.
-One card becomes five files: print-ready PDF, WhatsApp image, QR code, contact file, and a live e-card.
+Print-ready business cards and live digital cards for small businesses in India.
+One card becomes five files: print-ready PDF, WhatsApp image, QR code, contact file and a live e-card.
 
-> Status: design preview. The card editor, downloads and sign-up are not live yet.
-> Prices shown (₹499/year, ₹299 first-year offer) are planned and GST is not confirmed.
+> Status: working prototype. Sign-in is a **demo** (accounts are kept in the visitor's browser,
+> not on a server). Prices shown (₹499/year, ₹299 first-year offer) are planned; GST not confirmed.
 
-## What's on the page
+## Pages
 
-- Hero with a 3D 90 × 55 mm card (Three.js). Low-end phones and slow connections get a flat card image instead and never download Three.js.
-- Bento grid of the five files
-- Scroll-pinned deck of 12 business categories. Each opens a category view at `#cat-<name>` (for example `#cat-kirana`)
-- How it works timeline
-- Free vs Pro e-card compare slider
-- Edit-on-card demo (layouts, colours, flip to back)
-- Pricing, FAQ, footer
-- Page language: English, Marathi, Hindi (headings only; Marathi and Hindi are drafts)
+| File | What it is |
+|---|---|
+| `index.html` | Landing page. Log in, categories, "Create your card", the try-it card |
+| `studio.html` | Studio. Pick a design, enter details once, customise, preview the digital card, download |
+| `favicon.svg` | Icon |
+| `.github/workflows/static.yml` | Publishes the site to GitHub Pages on every push to `main` |
 
-## Files
+No build step. The landing page loads GSAP, Lenis and Three.js from CDNs; the Studio has no outside
+dependencies except Google Fonts.
 
-```
-index.html   the whole page (styles and scripts are inside it)
-favicon.svg
-```
+## Publish on GitHub Pages
 
-No build step. External libraries load from CDNs:
+1. Upload every file in this folder to the repository root (keep the `.github` folder).
+2. **Settings → Pages → Source: GitHub Actions** (the included workflow deploys on each push to `main`).
+3. The site appears at `https://<user>.github.io/<repo>/`. The Studio is at `.../studio.html`.
 
-| Library | Version | Source |
-|---|---|---|
-| GSAP | 3.12.5 | cdnjs |
-| Lenis | 1.1.13 | jsDelivr |
-| Three.js | 0.160.0 | jsDelivr (loaded only on capable devices) |
-| Inter, Mukta | — | Google Fonts |
+## How the two pages connect
 
-## Run locally
+- Every "Create your card" button opens `studio.html`. A design chosen on a category page opens in the
+  Studio with that design and a sample business (passed in the URL, for example
+  `studio.html?tpl=kesar&cat=kirana`).
+- "Continue in Studio" under the try-it card carries the typed name, line, phone, layout and colours.
+- Both pages share the session and saved cards through `localStorage` (same site, so it always works on GitHub Pages).
+- Guests can do everything except download and publish. Those ask for a free account; work done as
+  a guest moves into the account on sign-in.
 
-Open `index.html` directly, or serve the folder:
+Storage keys: `cardkit.auth.v1` (accounts and session), `cardkit.ws.guest` and `cardkit.ws.<userId>`
+(saved cards and business details), `ck-lang` (landing page language).
 
-```bash
-npx serve .
-# or
-python3 -m http.server 8000
-```
+## Needs a real backend before launch
 
-## Deploy on GitHub Pages
+- Accounts, sessions and password reset emails (the demo resets passwords on the spot)
+- Cloud saving across devices (now: one browser only)
+- Hosting for `cardkit.in/c/…` digital card links (the QR codes already point there)
+- Server-made vector print PDF (now: 300 dpi images, 3 mm bleed, crop marks)
+- Pro payments
 
-1. Push this folder to a repository (files at the repo root).
-2. Settings → Pages → Source: **Deploy from a branch** → `main` / `/ (root)`.
-3. The site goes live at `https://<user>.github.io/<repo>/`.
-
-## Notes
-
-- Respects `prefers-reduced-motion`: animations, smooth scroll and the intro spin are turned off.
-- Sample businesses, names and phone numbers on the cards are made up.
-- "CardKit" is a working name.
+Sample businesses, names and phone numbers are made up. "CardKit" is a working name.
