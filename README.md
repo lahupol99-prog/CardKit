@@ -20,9 +20,7 @@ One card becomes five files: print-ready PDF, WhatsApp image, QR code, contact f
 ## Files
 
 ```
-index.html     markup
-css/style.css  all styles
-js/main.js     all behaviour
+index.html   the whole page (styles and scripts are inside it)
 favicon.svg
 ```
 
