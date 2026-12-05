@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardKit: Print it. Share it.</title>
+<meta name="description" content="CardKit makes a print-ready business card, WhatsApp image, QR code, contact file and live e-card for Indian small businesses. Free to start.">
+<meta name="theme-color" content="#13193b">
+<meta property="og:title" content="CardKit: Print it. Share it.">
+<meta property="og:description" content="One card. Five ready files. Free to start.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Mukta:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="CardKit home"><i></i><span><b>Card</b>Kit</span></a>
+  <div class="nav-r">
+    <div class="dd hide-s">
+      <button class="pill" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg><span id="langCode">EN</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="dd-list" id="langList" aria-label="Language"><li><button type="button" data-l="en">English</button></li><li><button type="button" data-l="mr" lang="mr">मराठी</button></li><li><button type="button" data-l="hi" lang="hi">हिंदी</button></li></ul>
+    </div>
+    <a class="btn" href="#start" data-i="cta">Try it free</a>
+    <button class="pill round" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-lenis-prevent>
+  <div class="m-dim" id="mDim"></div>
+  <div class="m-p" id="mPanel">
+    <div class="m-top"><span>MENU</span><button class="m-x" id="mX" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol class="m-links" id="mLinks">
+      <li><a href="#features"><small>01</small>Features</a></li>
+      <li><a href="#kit"><small>02</small>Categories</a></li>
+      <li><a href="#ecard"><small>03</small>E-card</a></li>
+      <li><a href="#start"><small>04</small>Try it</a></li>
+      <li><a href="#pricing"><small>05</small>Pricing</a></li>
+    </ol>
+    <div class="m-b"><span>LANGUAGE</span><div class="chips" id="mLang"><button class="chip" type="button" data-l="en">English</button><button class="chip" type="button" data-l="mr" lang="mr">मराठी</button><button class="chip" type="button" data-l="hi" lang="hi">हिंदी</button></div>
+      <div class="m-acts"><a class="btn" href="#start" data-i="cta">Try it free</a></div></div>
+  </div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="top">
+  <section class="hero" id="hero" data-pose>
+    <div class="hw">
+      <p class="kit" data-i="hs">Get a print-ready card, WhatsApp image, QR code, contact file, and live e-card.</p>
+      <h1 id="h1" aria-label="Print it. Share it."><span class="ln">Print it.</span><span class="ln">Share it.</span></h1>
+    </div>
+    <div class="fb-card"></div>
+    <div class="cue"><a class="btn big" href="#start" data-i="hc">Make your card free</a><a class="btn ghost big" href="#kit" data-i="hc2">See categories</a></div>
+  </section>
+
+
+  <section class="bento" id="features" data-pose aria-labelledby="ftH">
+    <div class="bg" id="bento">
+      <article class="t t-m" style="--d:0s">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div><h2 id="ftH" data-i="ft">One card.
+Five ready files.</h2><p data-i="fts">Fill in your details once.</p></div>
+        <span class="free" data-i="free">All free</span>
+        <div class="slot" id="slot"><div class="fb-card"></div></div>
+      </article>
+      <article class="t t-p" style="--d:.08s"><div class="art"><div class="sheet"><div class="mc2"><i style="left:6px;top:7px;width:2px;height:16px;background:#e07b0f"></i><i style="left:12px;top:8px;width:42px;height:4px;background:rgba(19,25,59,.7)"></i><i style="left:12px;top:16px;width:28px;height:3px;background:rgba(19,25,59,.35)"></i><i style="left:12px;top:40px;width:34px;height:3px;background:rgba(19,25,59,.6)"></i></div><svg viewBox="0 0 94 61"><rect x=".6" y=".6" width="92.8" height="59.8" rx="3"/></svg><span class="badge">PDF</span></div></div>
+        <h3>Print-ready PDF</h3><p>Front and back, ready to print</p></article>
+      <article class="t t-e" style="--d:.16s"><div class="art"><div class="mph"><div class="s"><span class="isl"></span><div class="scrl">
+        <span class="lgo lgo-dc">+</span><b>Deshpande Family Clinic</b><span class="op">Open now</span>
+        <span class="mb p">↓ Save contact</span><span class="mr"><span class="mb">Call</span><span class="mb g">WhatsApp</span></span><span class="mb">★ Review us on Google</span>
+        <span class="tb"><b>Timings</b><div><span>Morning</span><strong>10–2</strong></div><div><span>Evening</span><strong>6–9</strong></div></span>
+        <span class="mb">Directions</span><span class="tb"><b>Services</b><div><span>General check-up</span><strong>✓</strong></div><div><span>Home visits</span><strong>✓</strong></div></span>
+      </div></div></div></div>
+        <h3>Live e-card</h3><p>Hours, map and reviews</p></article>
+      <article class="t t-c" style="--d:.1s"><div class="art"><div class="ctc"><div class="ctc-r"><span class="av">DC</span><span class="lns"><i></i><i></i></span></div><div class="svb"><span class="s1">↓ Save contact</span><span class="s2">✓ Saved to contacts</span></div></div></div>
+        <h3>Contact file</h3><p>Saves to any phone in one tap</p></article>
+      <article class="t t-q" style="--d:.18s"><div class="art"><div class="qrt" id="qrBento"></div></div>
+        <h3>QR code</h3><p>Opens your live e-card</p></article>
+      <article class="t t-w" style="--d:.26s"><div class="art"><div class="wa"><div class="mc2"><i style="left:8px;top:10px;width:2px;height:22px;background:#e07b0f"></i><i style="left:16px;top:11px;width:78px;height:6px;background:rgba(19,25,59,.7)"></i><i style="left:16px;top:23px;width:52px;height:4px;background:rgba(19,25,59,.35)"></i><i style="left:16px;bottom:12px;width:58px;height:5px;background:rgba(19,25,59,.6)"></i></div><span class="ticks">9:41 ✓✓</span></div></div>
+        <h3>WhatsApp image</h3><p>Card picture and a ready message</p></article>
+    </div>
+  </section>
+
+  <section class="deck" id="kit" data-pose aria-labelledby="dkH">
+    <div class="pin">
+      <h2 class="dk-h" id="dkH" data-i="dk">Choose your category</h2>
+      <p class="dk-s" id="dkS" data-i="dks">See designs made for your business.</p>
+      <div class="dk-f" id="dkF"><span>Show</span><div class="seg" role="group" aria-label="Filter categories"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="shops" aria-pressed="false">Shops</button><button type="button" data-f="food" aria-pressed="false">Food</button><button type="button" data-f="health" aria-pressed="false">Health</button><button type="button" data-f="services" aria-pressed="false">Services</button></div></div>
+      <div class="stage" id="stage"></div>
+      <p class="dk-note" id="dkNote">Tap a card to see its designs.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="howH">
+    <h2 class="h2 rv" id="howH" data-i="hw">From your phone to the print shop</h2>
+    <p class="lead rv" style="--d:.05s" data-i="hws">Three steps. No designer needed.</p>
+    <div class="tl" id="tl">
+      <div class="tl-l" aria-hidden="true"><i id="tlFill"></i></div>
+      <div class="st2 s1"><span class="dot" aria-hidden="true">1</span>
+        <div class="tx"><small>STEP 1</small><h3>Pick a design</h3><p>Made for your kind of business: clinic, kirana, salon and 9 more.</p></div>
+        <div class="tile" aria-hidden="true"><div class="art2 a1"><span class="mk b"></span><span class="mk c"></span><span class="mk a"></span><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div></div></div>
+      <div class="st2 s2"><span class="dot" aria-hidden="true">2</span>
+        <div class="tx"><small>STEP 2</small><h3>Add your details</h3><p>Type once. Add a Marathi or Hindi name if you like.</p></div>
+        <div class="tile" aria-hidden="true"><div class="art2"><div class="fm"><div class="row on"><span style="--td:.4s">Deshpande Family Clinic</span></div><div class="row"><span style="--td:1.3s">+91 98765 00006</span></div><div class="row"><span style="--td:2s">Karve Road, Kothrud</span></div><span class="lng" lang="mr">मराठी</span></div></div></div></div>
+      <div class="st2 s3"><span class="dot" aria-hidden="true">3</span>
+        <div class="tx"><small>STEP 3</small><h3>Print or share</h3><p>Take the PDF to any print shop. Send the image on WhatsApp.</p></div>
+        <div class="tile" aria-hidden="true"><div class="art2 a3"><span class="mk" style="--dd:.5s"></span><span class="mk" style="--dd:.65s"></span><span class="mk" style="--dd:.8s"></span><span class="pdf">PDF</span><div class="wb"><span class="mk"></span><small>9:41 ✓✓</small></div></div></div></div>
+    </div>
+    <div class="acts rv"><a class="btn" href="#start" data-i="hc">Make your card free</a></div>
+  </section>
+
+  <section class="ec" id="ecard" data-pose aria-labelledby="ecH">
+    <span class="tag rv">Never reprint again</span>
+    <h2 class="h2 rv" id="ecH" style="margin-top:12px;--d:.05s" data-i="ec">Paper stays classic. Your e-card stays live.</h2>
+    <p class="lead rv" style="--d:.1s" data-i="ecs">Update it any time. Go Pro for a mini-shop.</p>
+    <div class="cmp">
+      <button class="side l rv" type="button" id="sideFree" style="--d:.2s"><b>Free</b><span>Your live e-card</span></button>
+      <div class="phw rv" id="phw" style="--d:.1s">
+        <div class="phf"><div class="scr">
+          <div class="lay free" aria-label="Free e-card"><div class="sb"><span class="lbl lf">FREE</span><i></i><span>5G</span></div><div class="url">cardkit.in/c/ab12cd34</div>
+            <div class="pg"><span class="lgo lgo-dc">+</span><h4>Deshpande Family Clinic</h4><span class="dv" lang="mr">देशपांडे फॅमिली क्लिनिक</span>
+              <span class="eb p">↓ Save contact</span><span class="er"><span class="eb">Call</span><span class="eb g">WhatsApp</span></span><span class="eb">★ Review us on Google</span>
+              <div class="ebox"><h5>Timings</h5><div><span>Morning</span><strong>10 am – 2 pm</strong></div><div><span>Evening</span><strong>6 pm – 9 pm</strong></div></div>
+              <span class="eb">Directions</span><span class="made">Made with CardKit</span></div></div>
+          <div class="lay pro" aria-label="Pro mini-shop"><div class="sb"><span>9:41</span><i></i><span class="lbl lp">PRO</span></div><div class="url">cardkit.in/deshpande-clinic</div>
+            <div class="pg"><span class="lgo lgo-dc">+</span><h4>Deshpande Family Clinic</h4><span class="dv" lang="mr">देशपांडे फॅमिली क्लिनिक</span>
+              <span class="eb p">↓ Save contact</span><span class="er"><span class="eb">Call</span><span class="eb g">WhatsApp</span></span><span class="eb o">Pay with UPI</span>
+              <div class="ebox"><h5>Photos</h5><div class="phs"><i style="background:linear-gradient(135deg,#f7c59f,#e07b0f)"></i><i style="background:linear-gradient(135deg,#cfd8e8,#7b8db5)"></i><i style="background:linear-gradient(135deg,#d9eadf,#5fa37c)"></i></div></div>
+              <div class="ebox"><h5>Price list</h5><div><span>Consultation</span><strong>₹000</strong></div><div><span>Follow-up visit</span><strong>₹000</strong></div><div><span>Home visit</span><strong>₹0,000</strong></div></div></div></div>
+        </div></div>
+        <span class="dvd" aria-hidden="true"></span>
+        <span class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare Free and Pro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Half Free, half Pro">‹ ›</span>
+      </div>
+      <button class="side r rv" type="button" id="sidePro" style="--d:.2s"><b>Pro</b><span>A small shop page</span></button>
+    </div>
+    <div class="adds rv" style="--d:.1s"><span>Pro adds</span>
+      <span class="ac"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Custom link</span>
+      <span class="ac"><svg viewBox="0 0 48 48" style="stroke-width:3.6"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 29h8"/></svg>UPI pay</span>
+      <span class="ac"><svg viewBox="0 0 48 48" style="stroke-width:3.6"><rect x="6" y="8" width="36" height="32" rx="4"/><circle cx="17" cy="19" r="4"/><path d="M6 34l11-10 9 8 6-5 10 9"/></svg>Photos</span>
+      <span class="ac"><svg viewBox="0 0 48 48" style="stroke-width:3.6"><path d="M8 40h32M13 40V28M21 40V20M29 40V24M37 40V12"/></svg>Price list and scan counts</span></div>
+    <div class="acts rv" style="--d:.15s"><a class="btn" href="#pricing">See Pro</a><a class="lnk" href="#pricing">View pricing →</a></div>
+  </section>
+
+  <section class="ed" id="start" aria-labelledby="mkH">
+    <h2 class="h2 rv" id="mkH" data-i="mk">Put your shop on it</h2>
+    <p class="lead rv" style="--d:.05s" data-i="mks">Tap any line on the card to change it.</p>
+    <p class="ed-from" id="edFrom" hidden></p>
+    <div class="cardw rv" style="--d:.1s" id="cardw">
+      <div class="flip" id="flip">
+        <div class="face fr" id="front" data-lay="classic">
+          <span class="orn" aria-hidden="true"></span><span class="mono" id="mono" aria-hidden="true">D</span>
+          <span class="acc"></span><span class="blk" id="ini">D</span>
+          <span class="e nm" data-l="Business name" id="eName" contenteditable="true" spellcheck="false" role="textbox" aria-label="Business name">Deshpande Family Clinic</span>
+          <span class="lo2" lang="mr" id="eLo">देशपांडे फॅमिली क्लिनिक</span>
+          <span class="e trd side-tag" data-l="Trade" id="eTrade" contenteditable="true" spellcheck="false" role="textbox" aria-label="Trade">Family physician · MBBS, MD</span>
+          <div class="bot"><span class="rule" aria-hidden="true"></span>
+            <div class="rw"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="e phn side-tag" data-l="Mobile" id="ePhone" contenteditable="true" spellcheck="false" role="textbox" aria-label="Mobile" inputmode="tel">+91 98765 00006</span></div>
+            <div class="rw rl"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="loc">Karve Road, Kothrud, Pune</span></div></div>
+          <span class="qr-t">QR · front or back</span><div class="qr" id="qrFront" aria-hidden="true"></div><span class="qr-c" aria-hidden="true">Scan to save</span>
+        </div>
+        <div class="face bk" aria-hidden="true"><div class="bk-l"><span class="mono" id="bMono">D</span><h4 id="bName">Deshpande Family Clinic</h4><p id="bTrade">Family physician · MBBS, MD</p><span class="rule"></span><p class="url2">Live e-card · cardkit.in/deshpande-clinic</p></div><div class="qrw"><div class="qr" id="qrBack"></div>Scan to save contact</div></div>
+      </div>
+    </div>
+    <div class="tbar rv" style="--d:.15s" role="toolbar" aria-label="Card options">
+      <button class="lay-b" type="button" data-lay="classic" aria-pressed="true" aria-label="Classic design"><i style="left:6px;top:7px;width:2px;height:11px;background:#e07b0f"></i><i style="left:12px;top:8px;width:26px;height:3px;background:rgba(19,25,59,.7)"></i><i style="left:12px;top:14px;width:18px;height:2px;background:rgba(19,25,59,.35)"></i><i style="left:12px;top:27px;width:20px;height:3px;background:rgba(19,25,59,.6)"></i></button>
+      <button class="lay-b" type="button" data-lay="split" aria-pressed="false" aria-label="Split design"><i style="right:0;top:0;width:20px;height:38px;background:#e07b0f"></i><i style="left:6px;top:9px;width:22px;height:3px;background:rgba(19,25,59,.7)"></i><i style="left:6px;top:15px;width:15px;height:2px;background:rgba(19,25,59,.35)"></i><i style="left:6px;top:27px;width:17px;height:3px;background:rgba(19,25,59,.6)"></i></button>
+      <button class="lay-b" type="button" data-lay="bold" aria-pressed="false" aria-label="Bold number design"><i style="left:6px;top:8px;width:24px;height:3px;background:rgba(19,25,59,.7)"></i><i style="left:6px;top:14px;width:15px;height:2px;background:rgba(19,25,59,.35)"></i><i style="left:6px;top:25px;width:40px;height:5px;background:#e07b0f"></i></button>
+      <span class="dvr"></span>
+      <span id="swatches" style="display:inline-flex;gap:8px;padding:0 4px"></span>
+      <span class="dvr"></span>
+      <button class="pill" type="button" id="flipBtn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span>Flip card</span></button>
+      <button class="btn soon-b" type="button" id="dlBtn" aria-describedby="dlNote">Get notified</button>
+    </div>
+    <p class="note" style="margin-top:18px" id="dlNote">Preview. Downloads open when the editor goes live.</p>
+  </section>
+
+  <section class="pr" id="pricing" aria-labelledby="prH">
+    <h2 class="h2 rv" id="prH" data-i="pr">Free to start. Pro when you need more.</h2>
+    <p class="lead rv" style="--d:.05s" data-i="prs">The card and every file are free.</p>
+    <div class="plans" id="plans">
+      <div class="pb"><div><div class="nm2">Free</div><div class="amt">₹0</div><div class="sub">For every card</div></div><span class="vl"></span><div class="fts" id="ftsFree"></div><a class="btn ghost" href="#start">Start free</a></div>
+      <div class="pb pro"><div><div class="nm2">Pro</div><div class="amt">₹<span id="proAmt">499</span><small> / year</small></div><span class="ofr">₹299 first year</span></div><span class="vl"></span><div class="fts" id="ftsPro"></div><a class="btn" href="#start">Get Pro</a></div>
+    </div>
+    <div class="soon rv">Coming soon: <span>Premium templates</span><span>Email signature</span><span>Lead capture</span></div>
+    <p class="note rv" style="margin-top:14px">₹299 offer for the first 100 users. Planned prices, GST to be confirmed.</p>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faqH">
+   <div class="faq-w">
+    <h2 class="h2 rv" id="faqH" data-i="fq">Questions</h2>
+    <div class="qs">
+      <details class="rv"><summary>Who prints the card?<i aria-hidden="true"></i></summary><p class="a">Any print shop near you. We give you a print-ready PDF at the standard 90 × 55 mm size, with bleed and 300 DPI, so the shop can print it as it is.</p></details>
+      <details class="rv" style="--d:.05s"><summary>Can I change my details later?<i aria-hidden="true"></i></summary><p class="a">Yes. Your live e-card updates any time. The QR code on your printed card opens the e-card, so people always see your latest hours and number.</p></details>
+      <details class="rv" style="--d:.1s"><summary>Can my card be in Marathi or Hindi?<i aria-hidden="true"></i></summary><p class="a">Yes. Add your business name in Marathi or Hindi next to the English one.</p></details>
+      <details class="rv" style="--d:.15s"><summary>Do I need an account?<i aria-hidden="true"></i></summary><p class="a">No. You can make your card without signing up. You sign up only when you download.</p></details>
+      <details class="rv" style="--d:.2s"><summary>What does it cost?<i aria-hidden="true"></i></summary><p class="a">The card and all five files are free. Pro is ₹499 a year (₹299 in the first year for the first 100 users). These are planned prices, and GST is still to be confirmed.</p></details>
+    </div>
+   </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="fcta rv"><div><h2 data-i="fc">Make your card in 5 minutes.</h2><p data-i="fcs">Free to start. No signup until you download.</p></div>
+    <div class="acts" style="margin:0"><a class="btn" href="#start" data-i="cta">Try it free</a><a class="btn ghost" href="#kit">See categories</a></div></div>
+  <div class="fcols">
+    <div class="rv"><a class="logo" href="#top"><i></i><span><b>Card</b>Kit</span></a><p>Print-ready cards and live e-cards for small businesses.</p></div>
+    <div class="rv" style="--d:.05s"><h4>PRODUCT</h4><ul><li><a href="#features">Features</a></li><li><a href="#kit">Categories</a></li><li><a href="#ecard">E-card</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+    <div class="rv" style="--d:.1s"><h4>CATEGORIES</h4><ul><li><a href="#cat-kirana">Kirana &amp; general store</a></li><li><a href="#cat-doctor">Doctor &amp; clinic</a></li><li><a href="#cat-salon">Salon &amp; beauty</a></li><li><a href="#kit">All 12 categories</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 CardKit (working name)</span><span>We make the files. Print at any shop. Starting in Pune.</span></div>
+</footer>
+
+<div class="cv" id="cv" role="dialog" aria-modal="true" aria-labelledby="cvH" data-lenis-prevent hidden>
+  <div class="cv-top">
+    <button class="cv-back" type="button" id="cvBack">← All categories</button>
+    <div class="cv-tabs" id="cvTabs" role="navigation" aria-label="Switch category"></div>
+    <button class="cv-x" type="button" id="cvX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cv-in">
+    <p class="crumb"><a href="#kit" id="cvCrumb">Categories</a> / <b id="cvName"></b></p>
+    <div class="cv-hd"><span class="ci" id="cvIc"></span><h2 id="cvH"></h2></div>
+    <p class="cv-sub" id="cvSub"></p>
+    <div class="cv-grid" id="cvGrid"></div>
+    <p class="note" style="margin-top:20px">Sample businesses. Designs are still in progress.</p>
+    <div class="cv-nav"><a id="cvPrev" href="#"></a><a id="cvNext" href="#"></a></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
